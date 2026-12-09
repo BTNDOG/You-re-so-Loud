@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="You're so Loud"
+run/main_scene="uid://bvg62uw0krs55"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://b1u654nm1cekc"
+driver/enable_input=true
 
 [display]
 

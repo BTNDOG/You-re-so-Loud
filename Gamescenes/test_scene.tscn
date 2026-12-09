@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bvg62uw0krs55"]
+
+[ext_resource type="PackedScene" uid="uid://cj67qd47kri08" path="res://Player/player.tscn" id="1_o7g7y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwh1k"]
+
+[sub_resource type="Sky" id="Sky_edrij"]
+sky_material = SubResource("ProceduralSkyMaterial_uwh1k")
+
+[sub_resource type="Environment" id="Environment_mrtmo"]
+background_mode = 2
+sky = SubResource("Sky_edrij")
+ambient_light_source = 3
+
+[node name="Test_Scene" type="Node3D" unique_id=194621143]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=969783457]
+environment = SubResource("Environment_mrtmo")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1751205527]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1935959447]
+size = Vector3(50, 1, 50)
+
+[node name="Player" parent="." unique_id=503692692 instance=ExtResource("1_o7g7y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

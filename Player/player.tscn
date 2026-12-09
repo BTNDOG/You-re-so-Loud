@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://sn063aeyum4i" path="res://Scripts/FPS_MOVEMENT.gd" id="1_4ntmi"]
 [ext_resource type="Script" uid="uid://ikaubgmvmkpu" path="res://Scripts/camera_movement.gd" id="2_btcbx"]
+[ext_resource type="Script" uid="uid://costvwwwtgyph" path="res://Player/Microphone.gd" id="3_btcbx"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_mrtmo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_edrij"]
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_j3pel"]
 
 [node name="Player" type="CharacterBody3D" unique_id=503692692]
 script = ExtResource("1_4ntmi")
@@ -22,3 +25,11 @@ script = ExtResource("2_btcbx")
 Camera = NodePath("Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1369478861]
+
+[node name="Microphone" type="Node3D" parent="." unique_id=597355153]
+script = ExtResource("3_btcbx")
+
+[node name="AudioInput" type="AudioStreamPlayer3D" parent="Microphone" unique_id=1403004652]
+stream = SubResource("AudioStreamMicrophone_j3pel")
+autoplay = true
+bus = &"Record"
