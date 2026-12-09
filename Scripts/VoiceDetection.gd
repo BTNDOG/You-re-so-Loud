@@ -1,0 +1,36 @@
+extends Area3D
+
+@export var volume_requirement : float
+
+var check_volume_timer : Timer
+
+
+func _ready() -> void:
+	
+	check_volume_timer = Timer.new()
+	check_volume_timer.wait_time = 0.01
+	check_volume_timer.timeout.connect(_volume_check)
+	add_child(check_volume_timer)
+	
+	if volume_requirement != null:
+		body_entered.connect(_on_entered)
+		body_exited.connect(_on_exit)
+
+
+
+func _volume_check():
+	if Microphone.record_bus_volume >= volume_requirement:
+		SignalBus.Barrier_Opened.emit()
+	else:
+		print("no")
+
+
+
+
+func _on_entered(_body : Node3D):
+	_volume_check()
+	check_volume_timer.start()
+
+
+func _on_exit(_body : Node3D):
+	check_volume_timer.stop()

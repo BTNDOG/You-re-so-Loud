@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvg62uw0krs55"]
 
 [ext_resource type="PackedScene" uid="uid://cj67qd47kri08" path="res://Player/player.tscn" id="1_o7g7y"]
+[ext_resource type="Script" uid="uid://b4cl8hmju8fyj" path="res://Scripts/VoiceDetection.gd" id="2_k7qp5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwh1k"]
 
@@ -11,6 +12,9 @@ sky_material = SubResource("ProceduralSkyMaterial_uwh1k")
 background_mode = 2
 sky = SubResource("Sky_edrij")
 ambient_light_source = 3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mrtmo"]
+radius = 3.0
 
 [node name="Test_Scene" type="Node3D" unique_id=194621143]
 
@@ -25,3 +29,12 @@ size = Vector3(50, 1, 50)
 
 [node name="Player" parent="." unique_id=503692692 instance=ExtResource("1_o7g7y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=427783224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_k7qp5")
+volume_requirement = 0.1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=515459623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)
+shape = SubResource("CylinderShape3D_mrtmo")

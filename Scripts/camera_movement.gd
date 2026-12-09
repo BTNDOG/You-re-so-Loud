@@ -22,5 +22,5 @@ func _unhandled_input(event: InputEvent) -> void:
 			rotate_x(-event.relative.y * camera_sens)
 			rotation.x = clamp(rotation.x, deg_to_rad(-85), deg_to_rad(85))
 	
-	if event.is_action_pressed("ui_select"):
+	if event.is_action_pressed("mouse_release"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
