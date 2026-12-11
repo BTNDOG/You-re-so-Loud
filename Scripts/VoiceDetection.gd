@@ -22,7 +22,7 @@ func _ready() -> void:
 
 func _volume_check():
 	if Microphone.record_bus_volume >= volume_requirement:
-		barrier.queue_free()
+		get_parent().queue_free()
 		check_volume_timer.stop()
 	else:
 		print("no")

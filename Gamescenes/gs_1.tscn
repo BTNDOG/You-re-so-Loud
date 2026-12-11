@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bj0y85hiqjvxq"]
+
+[ext_resource type="Script" uid="uid://bngxnfs3xs3gl" path="res://Gamescenes/GameManager.gd" id="1_cjmbf"]
+[ext_resource type="PackedScene" uid="uid://cj67qd47kri08" path="res://Player/player.tscn" id="1_ouv8c"]
+[ext_resource type="PackedScene" uid="uid://uuj1dkdtcjoh" path="res://Wall/wall.tscn" id="3_tbyxi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ouv8c"]
+
+[sub_resource type="Sky" id="Sky_orqox"]
+sky_material = SubResource("ProceduralSkyMaterial_ouv8c")
+
+[sub_resource type="Environment" id="Environment_orqox"]
+background_mode = 2
+sky = SubResource("Sky_orqox")
+
+[node name="gs_1" type="Node3D" unique_id=1975658166 node_paths=PackedStringArray("player_spawn", "player")]
+script = ExtResource("1_cjmbf")
+player_spawn = NodePath("Spawn")
+player = NodePath("Player")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1285995978]
+environment = SubResource("Environment_orqox")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=622903700]
+use_collision = true
+
+[node name="Ground" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1868382365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25.37745)
+size = Vector3(24, 1, 80)
+
+[node name="Player" parent="." unique_id=503692692 instance=ExtResource("1_ouv8c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=840641676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Wall" parent="." unique_id=1521223189 instance=ExtResource("3_tbyxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -16)
+
+[node name="VoiceDetectionArea" parent="Wall" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+barrier = NodePath("../Marker3D/WallCollison")
+
+[node name="Wall2" parent="." unique_id=217454042 instance=ExtResource("3_tbyxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -35)
+
+[node name="VoiceDetectionArea" parent="Wall2" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+barrier = NodePath("../Marker3D/WallCollison")
+
+[node name="Wall3" parent="." unique_id=201596003 instance=ExtResource("3_tbyxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -52)
+
+[node name="VoiceDetectionArea" parent="Wall3" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+barrier = NodePath("../Marker3D/WallCollison")
+
+[editable path="Wall"]
+[editable path="Wall2"]
+[editable path="Wall3"]
