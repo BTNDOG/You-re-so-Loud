@@ -10,6 +10,7 @@ extends Node3D
 
 
 var current_score : int = 0
+var walls_broken : int = 0
 
 var monster_can_spawn : int = 4
 var monster_spawned := false
@@ -28,6 +29,7 @@ func _ready() -> void:
 
 func _add_to_score():
 	current_score += 1
+	walls_broken += 1
 	_spawn_monster()
 
 
@@ -37,7 +39,7 @@ func _spawn_monster():
 		return
 	
 	
-	if current_score == monster_can_spawn  and monster != null:
+	if walls_broken == monster_can_spawn  and monster != null:
 		monster_spawned = true
 		var monster_instance := monster.instantiate()
 		monster_instance.position = monster_spawnpoint.position
