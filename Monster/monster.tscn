@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bpyw51bvfjg1o"]
+
+[ext_resource type="Script" uid="uid://ce651bkbdutjy" path="res://Monster/Monster_AI.gd" id="1_4x6lt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tbyxi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7xb4"]
+albedo_color = Color(0.76572025, 0, 0.06955014, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wopmg"]
+material = SubResource("StandardMaterial3D_u7xb4")
+
+[node name="Monster" type="CharacterBody3D" unique_id=2101268215]
+script = ExtResource("1_4x6lt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=891358064]
+shape = SubResource("CapsuleShape3D_tbyxi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=861807735]
+mesh = SubResource("CapsuleMesh_wopmg")

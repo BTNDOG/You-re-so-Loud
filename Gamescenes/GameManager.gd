@@ -4,11 +4,17 @@ extends Node3D
 @export var player_spawn : Marker3D
 @export var player : CharacterBody3D
 
+@export var monster : PackedScene
+@export var monster_spawnpoint : Marker3D
+
+
+
 var current_score : int = 0
 
-var monster_can_spawn : int = randi_range(4,7)
-
+var monster_can_spawn : int = 4
 var monster_spawned := false
+
+
 
 func _ready() -> void:
 	print(monster_can_spawn)
@@ -16,6 +22,7 @@ func _ready() -> void:
 	
 	if player != null:
 		player.position = player_spawn.position
+
 
 
 
@@ -30,6 +37,9 @@ func _spawn_monster():
 		return
 	
 	
-	if current_score >= monster_can_spawn:
+	if current_score == monster_can_spawn  and monster != null:
 		monster_spawned = true
+		var monster_instance := monster.instantiate()
+		monster_instance.position = monster_spawnpoint.position
+		add_child(monster_instance)
 		print("monster_spawn")
