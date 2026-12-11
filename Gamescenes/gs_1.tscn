@@ -20,6 +20,7 @@ player_spawn = NodePath("Spawn")
 player = NodePath("Player")
 monster = ExtResource("4_wopmg")
 monster_spawnpoint = NodePath("MonsterSpawn")
+monster_can_spawn = 3
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1285995978]
 environment = SubResource("Environment_orqox")
@@ -39,8 +40,12 @@ size = Vector3(8, 16, 260)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 8.5, -103.377)
 size = Vector3(8, 16, 260)
 
-[node name="Barrier3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2130901725]
+[node name="Entrance_Barrier" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2130901725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 24.123001)
+size = Vector3(24, 16, 5)
+
+[node name="Exit_Barrier" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2095015559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -230.877)
 size = Vector3(24, 16, 5)
 
 [node name="Player" parent="." unique_id=503692692 instance=ExtResource("1_ouv8c")]
@@ -52,7 +57,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="MonsterSpawn" type="Marker3D" parent="." unique_id=990852053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -26)
 
-[node name="Walls" type="Node" parent="." unique_id=1015105972]
+[node name="Walls" type="Node3D" parent="." unique_id=1259928514]
+metadata/_edit_lock_ = true
 
 [node name="Wall" parent="Walls" unique_id=1521223189 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -16)
