@@ -1,4 +1,4 @@
 extends Node
 
-
-signal GameOver
+signal wall_destroyed
+signal game_over

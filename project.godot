@@ -24,6 +24,7 @@ driver/enable_input=true
 
 SignalBus="*uid://c1pkbcpgegqjt"
 Microphone="*uid://costvwwwtgyph"
+GameManager="*uid://bngxnfs3xs3gl"
 
 [debug]
 
