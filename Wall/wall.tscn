@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://uuj1dkdtcjoh"]
+
+[ext_resource type="Script" uid="uid://b4cl8hmju8fyj" path="res://Scripts/VoiceDetection.gd" id="1_sl42o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sl42o"]
+size = Vector3(50, 20, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sl42o"]
+size = Vector3(50, 20, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0ctr1"]
+height = 1.0
+radius = 20.0
+
+[node name="Wall" type="Node3D" unique_id=1521223189]
+
+[node name="WallCollison" type="StaticBody3D" parent="." unique_id=1829263884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallCollison" unique_id=984889525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+shape = SubResource("BoxShape3D_sl42o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallCollison" unique_id=364595144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+mesh = SubResource("BoxMesh_sl42o")
+
+[node name="VoiceDetectionArea" type="Area3D" parent="." unique_id=529304052]
+collision_mask = 2
+script = ExtResource("1_sl42o")
+volume_requirement = 0.1
+metadata/_custom_type_script = "uid://b4cl8hmju8fyj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VoiceDetectionArea" unique_id=1681075765]
+shape = SubResource("CylinderShape3D_0ctr1")

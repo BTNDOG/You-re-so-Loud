@@ -1,8 +1,10 @@
+class_name VoiceDetectionArea
 extends Area3D
 
 @export var volume_requirement : float
-
+@export var barrier : StaticBody3D
 var check_volume_timer : Timer
+
 
 
 func _ready() -> void:
@@ -20,7 +22,8 @@ func _ready() -> void:
 
 func _volume_check():
 	if Microphone.record_bus_volume >= volume_requirement:
-		SignalBus.Barrier_Opened.emit()
+		barrier.queue_free()
+		check_volume_timer.stop()
 	else:
 		print("no")
 
