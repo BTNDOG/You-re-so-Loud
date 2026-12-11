@@ -16,7 +16,6 @@ size = Vector3(24, 15, 1)
 
 [node name="VoiceDetectionArea" type="Area3D" parent="." unique_id=529304052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5554714, 0)
-collision_mask = 2
 script = ExtResource("1_sl42o")
 volume_requirement = 0.1
 metadata/_custom_type_script = "uid://b4cl8hmju8fyj"

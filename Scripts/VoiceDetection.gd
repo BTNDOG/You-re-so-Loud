@@ -3,6 +3,7 @@ extends Area3D
 
 @export var volume_requirement : float
 @export var barrier : StaticBody3D
+
 var check_volume_timer : Timer
 
 
@@ -19,22 +20,23 @@ func _ready() -> void:
 		body_exited.connect(_on_exit)
 
 
-
 func _volume_check():
 	if Microphone.record_bus_volume >= volume_requirement:
 		SignalBus.wall_destroyed.emit()
-		get_parent().queue_free()
 		check_volume_timer.stop()
+		get_parent().queue_free()
+		
 	else:
 		print("no")
 
 
 
+func _on_entered(body : Node3D):
+	if body.is_in_group("Player"):
+		_volume_check()
+		check_volume_timer.start()
 
-func _on_entered(_body : Node3D):
-	_volume_check()
-	check_volume_timer.start()
 
-
-func _on_exit(_body : Node3D):
-	check_volume_timer.stop()
+func _on_exit(body : Node3D):
+	if body.is_in_group("Player"):
+		check_volume_timer.stop()
