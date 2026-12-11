@@ -12,6 +12,7 @@ material = SubResource("StandardMaterial3D_u7xb4")
 
 [node name="Monster" type="CharacterBody3D" unique_id=2101268215]
 script = ExtResource("1_4x6lt")
+speed = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=891358064]
 shape = SubResource("CapsuleShape3D_tbyxi")
