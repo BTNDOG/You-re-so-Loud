@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bngxnfs3xs3gl" path="res://Gamescenes/GameManager.gd" id="1_cjmbf"]
 [ext_resource type="PackedScene" uid="uid://cj67qd47kri08" path="res://Player/player.tscn" id="1_ouv8c"]
 [ext_resource type="PackedScene" uid="uid://uuj1dkdtcjoh" path="res://Wall/wall.tscn" id="3_tbyxi"]
+[ext_resource type="Texture2D" uid="uid://bl5jk462umpsp" path="res://Assets/GrassPixel_Tex.png" id="3_u7xb4"]
 [ext_resource type="PackedScene" uid="uid://bpyw51bvfjg1o" path="res://Monster/monster.tscn" id="4_wopmg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ouv8c"]
@@ -13,6 +14,18 @@ sky_material = SubResource("ProceduralSkyMaterial_ouv8c")
 [sub_resource type="Environment" id="Environment_orqox"]
 background_mode = 2
 sky = SubResource("Sky_orqox")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bou32"]
+albedo_texture = ExtResource("3_u7xb4")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_wopmg"]
+size = Vector3(40, 1, 260)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7xb4"]
+size = Vector3(40, 1, 260)
 
 [node name="gs_1" type="Node3D" unique_id=1975658166 node_paths=PackedStringArray("player_spawn", "player", "monster_spawnpoint")]
 script = ExtResource("1_cjmbf")
@@ -27,10 +40,6 @@ environment = SubResource("Environment_orqox")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=622903700]
 use_collision = true
-
-[node name="Ground" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1868382365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -103.37745)
-size = Vector3(40, 1, 260)
 
 [node name="Barrier" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1166498057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 8.5, -103.377)
@@ -47,6 +56,16 @@ size = Vector3(24, 16, 5)
 [node name="Exit_Barrier" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2095015559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -230.877)
 size = Vector3(24, 16, 5)
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=504213207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -103.37745)
+material_override = SubResource("StandardMaterial3D_bou32")
+mesh = SubResource("BoxMesh_wopmg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=189409466]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=895240293]
+shape = SubResource("BoxShape3D_u7xb4")
 
 [node name="Player" parent="." unique_id=503692692 instance=ExtResource("1_ouv8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

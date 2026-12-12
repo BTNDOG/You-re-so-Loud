@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpyw51bvfjg1o"]
 
 [ext_resource type="Script" uid="uid://ce651bkbdutjy" path="res://Monster/Monster_AI.gd" id="1_4x6lt"]
-[ext_resource type="Texture2D" uid="uid://c4dubtr2fk4bw" path="res://Assets/Monster PNG2.png" id="2_o5aeo"]
+[ext_resource type="Texture2D" uid="uid://yid62x3s10yw" path="res://Assets/Monster PNG2.png" id="2_o5aeo"]
 [ext_resource type="Texture2D" uid="uid://dj4l3i7vsa6c5" path="res://Assets/Monster PNG1.png" id="3_w5udm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tbyxi"]
@@ -12,7 +12,7 @@ radius = 3.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_o5aeo"]
 height = 1.0
-radius = 4.0
+radius = 3.5
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_a1lyy"]
 animations = [{
@@ -56,6 +56,7 @@ transform = Transform3D(4.06, 0, 0, 0, 4.06, 0, 0, 0, 4.06, 0, 0.6, 0)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_a1lyy")
 animation = &"Normal"
+autoplay = "Normal"
 
 [connection signal="body_entered" from="KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="body_entered" from="CloseZone" to="." method="_on_close_zone_body_entered"]
