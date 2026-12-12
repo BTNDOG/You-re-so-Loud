@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
-@export var speed := 6
+@export var speed := 5.8
+@onready var monster_animations: AnimatedSprite3D = $MonsterAnimations
 
 var player : CharacterBody3D = null
 
@@ -22,3 +23,14 @@ func _on_kill_zone_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
 		SignalBus.game_over.emit()
 		print("GOT PLAYER")
+
+
+func _on_close_zone_body_entered(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		monster_animations.play("Close")
+
+
+
+func _on_close_zone_body_exited(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		monster_animations.play("Normal")
