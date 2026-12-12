@@ -4,7 +4,7 @@ extends CharacterBody3D
 
 var player : CharacterBody3D = null
 
-var enemy_dir : Vector2
+var enemy_dir
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player") as CharacterBody3D
@@ -13,6 +13,12 @@ func _physics_process(_delta: float) -> void:
 	if player == null:
 		return
 	
-	var enemy_dir := global_position.direction_to(player.global_position)
+	enemy_dir = global_position.direction_to(player.global_position)
 	velocity = enemy_dir * speed
 	move_and_slide()
+
+
+func _on_kill_zone_body_entered(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		SignalBus.game_over.emit()
+		print("GOT PLAYER")

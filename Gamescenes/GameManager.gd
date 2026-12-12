@@ -22,8 +22,6 @@ func _ready() -> void:
 		player.position = player_spawn.position
 
 
-
-
 func _add_to_score():
 	current_score += 1
 	walls_broken += 1
