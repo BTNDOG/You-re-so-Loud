@@ -19,8 +19,8 @@ sky_material = SubResource("ProceduralSkyMaterial_ouv8c")
 background_mode = 2
 sky = SubResource("Sky_orqox")
 fog_enabled = true
-fog_light_color = Color(0.11631697, 0.13590541, 0.15549669, 1)
-fog_sky_affect = 0.4
+fog_light_color = Color(0.15437064, 0.15724468, 0.235973, 1)
+fog_sky_affect = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bou32"]
 size = Vector3(8, 16, 260)
