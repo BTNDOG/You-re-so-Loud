@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="You're so Loud"
-run/main_scene="uid://bj0y85hiqjvxq"
+run/main_scene="uid://dw43wpm6jxrmv"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
