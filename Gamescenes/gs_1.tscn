@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://tuw3amnbqrpv" path="res://Assets/GroundPixel_Tex.png" id="4_u7xb4"]
 [ext_resource type="PackedScene" uid="uid://bpyw51bvfjg1o" path="res://Monster/monster.tscn" id="4_wopmg"]
 [ext_resource type="AudioStream" uid="uid://b8250yur5teua" path="res://SFX/freesound_community-wind-ambience-14720.mp3" id="6_bou32"]
+[ext_resource type="PackedScene" uid="uid://curtl01sj34gl" path="res://Interactions/exit.tscn" id="7_j5b1j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ouv8c"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -45,7 +46,7 @@ texture_filter = 0
 size = Vector3(24, 4, 287.4619)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u7xb4"]
-size = Vector3(24, 4, 273.74463)
+size = Vector3(24, 4, 287.5)
 
 [node name="gs_1" type="Node3D" unique_id=1975658166 node_paths=PackedStringArray("player_spawn", "player", "monster_spawnpoint", "ambience")]
 script = ExtResource("1_cjmbf")
@@ -108,7 +109,7 @@ mesh = SubResource("BoxMesh_wopmg")
 [node name="StaticBody3D" type="StaticBody3D" parent="World/Ground" unique_id=189409466]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground/StaticBody3D" unique_id=895240293]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.8723145)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0053710938)
 shape = SubResource("BoxShape3D_u7xb4")
 
 [node name="Walls" type="Node3D" parent="World" unique_id=1259928514]
@@ -209,6 +210,18 @@ stream = ExtResource("6_bou32")
 autoplay = true
 parameters/looping = true
 
+[node name="Exit" parent="." unique_id=512415499 instance=ExtResource("7_j5b1j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -247)
+
+[node name="CollisionShape3D" parent="Exit" index="0" unique_id=632726550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -6)
+
+[node name="Exit2" parent="." unique_id=1316825980 instance=ExtResource("7_j5b1j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 15)
+
+[node name="CollisionShape3D" parent="Exit2" index="0" unique_id=632726550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -6)
+
 [editable path="World/Walls/Wall"]
 [editable path="World/Walls/Wall2"]
 [editable path="World/Walls/Wall3"]
@@ -222,3 +235,5 @@ parameters/looping = true
 [editable path="World/Walls/Wall11"]
 [editable path="World/Walls/Wall12"]
 [editable path="World/Walls/Wall13"]
+[editable path="Exit"]
+[editable path="Exit2"]

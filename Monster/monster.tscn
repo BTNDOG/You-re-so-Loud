@@ -55,13 +55,14 @@ shape = SubResource("CylinderShape3D_o5aeo")
 [node name="MonsterAnimations" type="AnimatedSprite3D" parent="." unique_id=1486832112]
 transform = Transform3D(4.06, 0, 0, 0, 4.06, 0, 0, 0, 4.06, 0, 0.6, 0)
 billboard = 2
+texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_a1lyy")
 animation = &"Normal"
 autoplay = "Normal"
 
 [node name="MonsterSoundAura" type="AudioStreamPlayer3D" parent="." unique_id=1103723246]
 stream = ExtResource("4_w5udm")
-unit_size = 0.35
+unit_size = 0.4
 max_db = 6.0
 autoplay = true
 parameters/looping = true
