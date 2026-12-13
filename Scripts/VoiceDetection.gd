@@ -3,6 +3,7 @@ extends Area3D
 
 @export var volume_requirement : float
 @export var barrier : StaticBody3D
+@onready var wall_break: AudioStreamPlayer3D = $"../Wall_Break"
 
 
 var check_volume_timer : Timer
@@ -25,6 +26,8 @@ func _volume_check():
 	if Microphone.record_bus_volume >= volume_requirement:
 		SignalBus.wall_destroyed.emit()
 		check_volume_timer.stop()
+		wall_break.play()
+		await wall_break.finished
 		get_parent().queue_free()
 		
 	else:
