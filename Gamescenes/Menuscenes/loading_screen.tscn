@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bchxqenqbmt46"]
 
 [ext_resource type="Script" uid="uid://dmwo07c5a17x0" path="res://Scripts/load_scene.gd" id="1_kss18"]
+[ext_resource type="FontFile" uid="uid://qbtp515ch7r0" path="res://Assets/runescape_uf.ttf" id="2_fow1o"]
 
 [node name="loading_screen" type="Control" unique_id=1271457091]
 layout_mode = 3
@@ -34,3 +35,4 @@ offset_right = 200.0
 offset_bottom = 13.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_fow1o")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dw43wpm6jxrmv"]
 
 [ext_resource type="Script" uid="uid://vr4ije8y3ljg" path="res://Scripts/Menu.gd" id="1_g52rr"]
+[ext_resource type="Theme" uid="uid://xlohs6hrkfke" path="res://Button.tres" id="2_k8whs"]
 
 [node name="Menu" type="Control" unique_id=1130643884]
 layout_mode = 3
@@ -38,10 +39,12 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Play" type="Button" parent="ColorRect/VBoxContainer" unique_id=1720205898]
 layout_mode = 2
+theme = ExtResource("2_k8whs")
 text = "PLAY"
 
 [node name="Quit" type="Button" parent="ColorRect/VBoxContainer" unique_id=1517887871]
 layout_mode = 2
+theme = ExtResource("2_k8whs")
 text = "QUIT"
 
 [connection signal="pressed" from="ColorRect/VBoxContainer/Play" to="." method="_on_play_pressed"]

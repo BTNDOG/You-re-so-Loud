@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://r7h8sgiib82r"]
 
+[ext_resource type="Theme" uid="uid://xlohs6hrkfke" path="res://Button.tres" id="1_gt8c8"]
+[ext_resource type="Script" uid="uid://bgwfslm5nkkdx" path="res://Scripts/win_screen.gd" id="1_irqxm"]
+[ext_resource type="FontFile" uid="uid://qbtp515ch7r0" path="res://Assets/runescape_uf.ttf" id="2_irqxm"]
+
 [node name="win_scene" type="Control" unique_id=419307453]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_irqxm")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=370416784]
 layout_mode = 1
@@ -25,13 +30,17 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -115.5
 offset_top = 48.0
-offset_right = 115.5
+offset_right = 105.0
 offset_bottom = 119.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_irqxm")
+theme_override_font_sizes/font_size = 32
 text = "YOU WIN"
 resize_font_to_fit = true
+maximum_font_size = 100
 
-[node name="Button" type="Button" parent="." unique_id=1786041612]
+[node name="Back to menu" type="Button" parent="." unique_id=1786041612]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -46,4 +55,8 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("1_gt8c8")
+theme_override_fonts/font = ExtResource("2_irqxm")
 text = "GO BACK TO MENU"
+
+[connection signal="pressed" from="Back to menu" to="." method="_on_back_to_menu_pressed"]
