@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ce651bkbdutjy" path="res://Monster/Monster_AI.gd" id="1_4x6lt"]
 [ext_resource type="Texture2D" uid="uid://yid62x3s10yw" path="res://Assets/Monster PNG2.png" id="2_o5aeo"]
 [ext_resource type="Texture2D" uid="uid://dj4l3i7vsa6c5" path="res://Assets/Monster PNG1.png" id="3_w5udm"]
+[ext_resource type="AudioStream" uid="uid://c3lrhsm5uiy5h" path="res://SFX/soundreality-glitch-effect-530925.mp3" id="4_w5udm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tbyxi"]
 
@@ -57,6 +58,13 @@ billboard = 2
 sprite_frames = SubResource("SpriteFrames_a1lyy")
 animation = &"Normal"
 autoplay = "Normal"
+
+[node name="MonsterSoundAura" type="AudioStreamPlayer3D" parent="." unique_id=1103723246]
+stream = ExtResource("4_w5udm")
+unit_size = 0.35
+max_db = 6.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="body_entered" from="KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="body_entered" from="CloseZone" to="." method="_on_close_zone_body_entered"]

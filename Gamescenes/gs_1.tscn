@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://uuj1dkdtcjoh" path="res://Wall/wall.tscn" id="3_tbyxi"]
 [ext_resource type="Texture2D" uid="uid://tuw3amnbqrpv" path="res://Assets/GroundPixel_Tex.png" id="4_u7xb4"]
 [ext_resource type="PackedScene" uid="uid://bpyw51bvfjg1o" path="res://Monster/monster.tscn" id="4_wopmg"]
+[ext_resource type="AudioStream" uid="uid://b8250yur5teua" path="res://SFX/freesound_community-wind-ambience-14720.mp3" id="6_bou32"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ouv8c"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -19,7 +20,7 @@ sky_material = SubResource("ProceduralSkyMaterial_ouv8c")
 background_mode = 2
 sky = SubResource("Sky_orqox")
 fog_enabled = true
-fog_light_color = Color(0.15437064, 0.15724468, 0.235973, 1)
+fog_light_color = Color(0.10902751, 0.1121173, 0.17437336, 1)
 fog_sky_affect = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bou32"]
@@ -46,13 +47,14 @@ size = Vector3(24, 4, 260)
 [sub_resource type="BoxShape3D" id="BoxShape3D_u7xb4"]
 size = Vector3(24, 4, 260)
 
-[node name="gs_1" type="Node3D" unique_id=1975658166 node_paths=PackedStringArray("player_spawn", "player", "monster_spawnpoint")]
+[node name="gs_1" type="Node3D" unique_id=1975658166 node_paths=PackedStringArray("player_spawn", "player", "monster_spawnpoint", "ambience")]
 script = ExtResource("1_cjmbf")
 player_spawn = NodePath("Spawn")
 player = NodePath("Player")
 monster = ExtResource("4_wopmg")
 monster_spawnpoint = NodePath("MonsterSpawn")
 monster_can_spawn = 3
+ambience = NodePath("Wind_Ambience (FreesoundCommunityWindAmbience)14720")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1285995978]
 environment = SubResource("Environment_orqox")
@@ -175,6 +177,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -176.21265)
 [node name="VoiceDetectionArea" parent="World/Walls/Wall10" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.7
 barrier = NodePath("../Marker3D/WallCollison")
+
+[node name="Wind_Ambience (FreesoundCommunityWindAmbience)14720" type="AudioStreamPlayer" parent="." unique_id=646248969]
+stream = ExtResource("6_bou32")
+autoplay = true
+parameters/looping = true
 
 [editable path="World/Walls/Wall"]
 [editable path="World/Walls/Wall2"]
