@@ -11,7 +11,7 @@ func _ready() -> void:
 
 
 func _player_caught():
-	get_tree().reload_current_scene.call_deferred()
+	get_tree().change_scene_to_file.call_deferred("res://Monster/jumpscare.tscn")
 
 
 func _game_win():

@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cgnm8i7n5bg6d"]
+
+[ext_resource type="Texture2D" uid="uid://yid62x3s10yw" path="res://Assets/Monster PNG2.png" id="1_dn6jy"]
+[ext_resource type="Script" uid="uid://bniy4torx1adn" path="res://Monster/jumpscare.gd" id="1_wulgy"]
+[ext_resource type="AudioStream" uid="uid://bsiw17jhh3dy2" path="res://Assets/freesound_community-screamer-jumpscare-66896.mp3" id="3_un04i"]
+
+[sub_resource type="Animation" id="Animation_dn6jy"]
+resource_name = "Jumpscare"
+length = 0.05
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.049910415),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(300, 253), Vector2(330, 253)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(6, 6), Vector2(7, 7)]
+}
+
+[sub_resource type="Animation" id="Animation_wulgy"]
+length = 0.05
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(300, 253), Vector2(330, 253)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(6, 6), Vector2(7, 7)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wulgy"]
+_data = {
+&"Jumpscare": SubResource("Animation_dn6jy"),
+&"RESET": SubResource("Animation_wulgy")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wulgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dn6jy")
+}],
+"loop": 1,
+"name": &"Jumpscare",
+"speed": 5.0
+}]
+
+[node name="Jumpscare" type="CanvasLayer" unique_id=1439262065]
+layer = 25
+script = ExtResource("1_wulgy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1812208946]
+libraries/ = SubResource("AnimationLibrary_wulgy")
+autoplay = &"RESET"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1085174527]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1906055582]
+position = Vector2(300, 253)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_wulgy")
+animation = &"Jumpscare"
+metadata/_edit_lock_ = true
+
+[node name="Jumpscare _time" type="Timer" parent="." unique_id=984702288]
+wait_time = 2.5
+
+[node name="FreesoundCommunityScreamerJumpscare66896" type="AudioStreamPlayer" parent="." unique_id=1255219063]
+stream = ExtResource("3_un04i")
+autoplay = true
