@@ -24,10 +24,10 @@ fog_light_color = Color(0.10902751, 0.1121173, 0.17437336, 1)
 fog_sky_affect = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bou32"]
-size = Vector3(8, 16, 260)
+size = Vector3(8, 16, 287.52783)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j5b1j"]
-size = Vector3(8, 16, 260)
+size = Vector3(8, 16, 287.65234)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4llbd"]
 size = Vector3(24, 16, 5)
@@ -42,10 +42,10 @@ uv1_triplanar = true
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_wopmg"]
-size = Vector3(24, 4, 260)
+size = Vector3(24, 4, 287.4619)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u7xb4"]
-size = Vector3(24, 4, 260)
+size = Vector3(24, 4, 273.74463)
 
 [node name="gs_1" type="Node3D" unique_id=1975658166 node_paths=PackedStringArray("player_spawn", "player", "monster_spawnpoint", "ambience")]
 script = ExtResource("1_cjmbf")
@@ -77,12 +77,14 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 8.5, -103.377)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Barriers/Barrier" unique_id=2064493126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.763916)
 shape = SubResource("BoxShape3D_bou32")
 
 [node name="Barrier2" type="StaticBody3D" parent="World/Barriers" unique_id=796753107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 8.5, -103.377)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Barriers/Barrier2" unique_id=527426927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.826172)
 shape = SubResource("BoxShape3D_j5b1j")
 
 [node name="Entrance_Barrier" type="StaticBody3D" parent="World/Barriers" unique_id=331899394]
@@ -95,16 +97,18 @@ shape = SubResource("BoxShape3D_4llbd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -230.877)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Barriers/Exit_Barrier" unique_id=322113431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -27.563553)
 shape = SubResource("BoxShape3D_1m4is")
 
 [node name="Ground" type="MeshInstance3D" parent="World" unique_id=504213207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -103.355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -117.08596)
 material_override = SubResource("StandardMaterial3D_bou32")
 mesh = SubResource("BoxMesh_wopmg")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="World/Ground" unique_id=189409466]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground/StaticBody3D" unique_id=895240293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.8723145)
 shape = SubResource("BoxShape3D_u7xb4")
 
 [node name="Walls" type="Node3D" parent="World" unique_id=1259928514]
@@ -127,6 +131,7 @@ barrier = NodePath("../Marker3D/WallCollison")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -52)
 
 [node name="VoiceDetectionArea" parent="World/Walls/Wall3" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+volume_requirement = 0.15
 barrier = NodePath("../Marker3D/WallCollison")
 
 [node name="Wall4" parent="World/Walls" unique_id=1679661127 instance=ExtResource("3_tbyxi")]
@@ -140,42 +145,63 @@ barrier = NodePath("../Marker3D/WallCollison")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -87)
 
 [node name="VoiceDetectionArea" parent="World/Walls/Wall5" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
-volume_requirement = 0.3
+volume_requirement = 0.25
 barrier = NodePath("../Marker3D/WallCollison")
 
 [node name="Wall6" parent="World/Walls" unique_id=697912587 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -104)
 
 [node name="VoiceDetectionArea" parent="World/Walls/Wall6" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
-volume_requirement = 0.35
+volume_requirement = 0.3
 barrier = NodePath("../Marker3D/WallCollison")
 
 [node name="Wall7" parent="World/Walls" unique_id=1812318618 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -121)
 
 [node name="VoiceDetectionArea" parent="World/Walls/Wall7" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
-volume_requirement = 0.4
+volume_requirement = 0.35
 barrier = NodePath("../Marker3D/WallCollison")
 
 [node name="Wall8" parent="World/Walls" unique_id=484188755 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -139.21265)
 
 [node name="VoiceDetectionArea" parent="World/Walls/Wall8" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
-volume_requirement = 0.45
+volume_requirement = 0.4
 barrier = NodePath("../Marker3D/WallCollison")
 
 [node name="Wall9" parent="World/Walls" unique_id=1832419612 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -158.21265)
 
 [node name="VoiceDetectionArea" parent="World/Walls/Wall9" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
-volume_requirement = 0.5
+volume_requirement = 0.45
 barrier = NodePath("../Marker3D/WallCollison")
 
 [node name="Wall10" parent="World/Walls" unique_id=413537996 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -176.21265)
 
 [node name="VoiceDetectionArea" parent="World/Walls/Wall10" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
-volume_requirement = 0.7
+volume_requirement = 0.5
+barrier = NodePath("../Marker3D/WallCollison")
+
+[node name="Wall11" parent="World/Walls" unique_id=145680851 instance=ExtResource("3_tbyxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -194.21265)
+
+[node name="VoiceDetectionArea" parent="World/Walls/Wall11" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+volume_requirement = 0.55
+barrier = NodePath("../Marker3D/WallCollison")
+
+[node name="Wall12" parent="World/Walls" unique_id=1432920867 instance=ExtResource("3_tbyxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -212.21265)
+
+[node name="VoiceDetectionArea" parent="World/Walls/Wall12" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+volume_requirement = 0.6
+barrier = NodePath("../Marker3D/WallCollison")
+
+[node name="Wall13" parent="World/Walls" unique_id=1536186968 instance=ExtResource("3_tbyxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -230.25548)
+
+[node name="VoiceDetectionArea" parent="World/Walls/Wall13" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+volume_requirement = 0.65
 barrier = NodePath("../Marker3D/WallCollison")
 
 [node name="Wind_Ambience (FreesoundCommunityWindAmbience)14720" type="AudioStreamPlayer" parent="." unique_id=646248969]
@@ -193,3 +219,6 @@ parameters/looping = true
 [editable path="World/Walls/Wall8"]
 [editable path="World/Walls/Wall9"]
 [editable path="World/Walls/Wall10"]
+[editable path="World/Walls/Wall11"]
+[editable path="World/Walls/Wall12"]
+[editable path="World/Walls/Wall13"]

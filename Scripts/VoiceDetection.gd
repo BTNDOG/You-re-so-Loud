@@ -4,6 +4,7 @@ extends Area3D
 @export var volume_requirement : float
 @export var barrier : StaticBody3D
 
+
 var check_volume_timer : Timer
 
 
