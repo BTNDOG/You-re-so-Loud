@@ -64,7 +64,7 @@ environment = SubResource("Environment_orqox")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="Spawn" type="Marker3D" parent="." unique_id=840641676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3013178, 0)
 
 [node name="MonsterSpawn" type="Marker3D" parent="." unique_id=990852053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -26)

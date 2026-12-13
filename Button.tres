@@ -1,5 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://xlohs6hrkfke"]
 
+[ext_resource type="AudioStream" uid="uid://d183olvns1mga" path="res://Assets/click.wav" id="1_crcjn"]
 [ext_resource type="FontFile" uid="uid://qbtp515ch7r0" path="res://Assets/runescape_uf.ttf" id="1_eys3j"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k8whs"]
@@ -8,4 +9,5 @@
 default_font = ExtResource("1_eys3j")
 default_font_size = 16
 Button/colors/icon_focus_color = Color(1, 1, 1, 0)
+Button/sounds/pressed_sound = ExtResource("1_crcjn")
 Button/styles/focus = SubResource("StyleBoxEmpty_k8whs")
