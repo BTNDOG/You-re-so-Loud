@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://bngxnfs3xs3gl" path="res://Gamescenes/GameManager.gd" id="1_cjmbf"]
 [ext_resource type="PackedScene" uid="uid://cj67qd47kri08" path="res://Player/player.tscn" id="1_ouv8c"]
 [ext_resource type="PackedScene" uid="uid://uuj1dkdtcjoh" path="res://Wall/wall.tscn" id="3_tbyxi"]
-[ext_resource type="Texture2D" uid="uid://bl5jk462umpsp" path="res://Assets/GrassPixel_Tex.png" id="3_u7xb4"]
+[ext_resource type="Texture2D" uid="uid://tuw3amnbqrpv" path="res://Assets/GroundPixel_Tex.png" id="4_u7xb4"]
 [ext_resource type="PackedScene" uid="uid://bpyw51bvfjg1o" path="res://Monster/monster.tscn" id="4_wopmg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ouv8c"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Sky" id="Sky_orqox"]
 sky_material = SubResource("ProceduralSkyMaterial_ouv8c")
@@ -14,18 +18,33 @@ sky_material = SubResource("ProceduralSkyMaterial_ouv8c")
 [sub_resource type="Environment" id="Environment_orqox"]
 background_mode = 2
 sky = SubResource("Sky_orqox")
+fog_enabled = true
+fog_light_color = Color(0.11631697, 0.13590541, 0.15549669, 1)
+fog_sky_affect = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bou32"]
+size = Vector3(8, 16, 260)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5b1j"]
+size = Vector3(8, 16, 260)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4llbd"]
+size = Vector3(24, 16, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1m4is"]
+size = Vector3(24, 16, 5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bou32"]
-albedo_texture = ExtResource("3_u7xb4")
+albedo_texture = ExtResource("4_u7xb4")
 uv1_scale = Vector3(0.4, 0.4, 0.4)
 uv1_triplanar = true
 texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_wopmg"]
-size = Vector3(40, 1, 260)
+size = Vector3(24, 4, 260)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u7xb4"]
-size = Vector3(40, 1, 260)
+size = Vector3(24, 4, 260)
 
 [node name="gs_1" type="Node3D" unique_id=1975658166 node_paths=PackedStringArray("player_spawn", "player", "monster_spawnpoint")]
 script = ExtResource("1_cjmbf")
@@ -38,35 +57,6 @@ monster_can_spawn = 3
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1285995978]
 environment = SubResource("Environment_orqox")
 
-[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=622903700]
-use_collision = true
-
-[node name="Barrier" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1166498057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 8.5, -103.377)
-size = Vector3(8, 16, 260)
-
-[node name="Barrier2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=617598657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 8.5, -103.377)
-size = Vector3(8, 16, 260)
-
-[node name="Entrance_Barrier" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2130901725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 24.123001)
-size = Vector3(24, 16, 5)
-
-[node name="Exit_Barrier" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2095015559]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -230.877)
-size = Vector3(24, 16, 5)
-
-[node name="Ground" type="MeshInstance3D" parent="." unique_id=504213207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -103.37745)
-material_override = SubResource("StandardMaterial3D_bou32")
-mesh = SubResource("BoxMesh_wopmg")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=189409466]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=895240293]
-shape = SubResource("BoxShape3D_u7xb4")
-
 [node name="Player" parent="." unique_id=503692692 instance=ExtResource("1_ouv8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
@@ -76,84 +66,123 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="MonsterSpawn" type="Marker3D" parent="." unique_id=990852053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -26)
 
-[node name="Walls" type="Node3D" parent="." unique_id=1259928514]
+[node name="World" type="Node" parent="." unique_id=1781082893]
+
+[node name="Barriers" type="Node3D" parent="World" unique_id=1390552502]
 metadata/_edit_lock_ = true
 
-[node name="Wall" parent="Walls" unique_id=1521223189 instance=ExtResource("3_tbyxi")]
+[node name="Barrier" type="StaticBody3D" parent="World/Barriers" unique_id=1288832694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 8.5, -103.377)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Barriers/Barrier" unique_id=2064493126]
+shape = SubResource("BoxShape3D_bou32")
+
+[node name="Barrier2" type="StaticBody3D" parent="World/Barriers" unique_id=796753107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 8.5, -103.377)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Barriers/Barrier2" unique_id=527426927]
+shape = SubResource("BoxShape3D_j5b1j")
+
+[node name="Entrance_Barrier" type="StaticBody3D" parent="World/Barriers" unique_id=331899394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 24.123001)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Barriers/Entrance_Barrier" unique_id=458239591]
+shape = SubResource("BoxShape3D_4llbd")
+
+[node name="Exit_Barrier" type="StaticBody3D" parent="World/Barriers" unique_id=1067130089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -230.877)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Barriers/Exit_Barrier" unique_id=322113431]
+shape = SubResource("BoxShape3D_1m4is")
+
+[node name="Ground" type="MeshInstance3D" parent="World" unique_id=504213207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -103.355)
+material_override = SubResource("StandardMaterial3D_bou32")
+mesh = SubResource("BoxMesh_wopmg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="World/Ground" unique_id=189409466]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground/StaticBody3D" unique_id=895240293]
+shape = SubResource("BoxShape3D_u7xb4")
+
+[node name="Walls" type="Node3D" parent="World" unique_id=1259928514]
+metadata/_edit_lock_ = true
+
+[node name="Wall" parent="World/Walls" unique_id=1521223189 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -16)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.05
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall2" parent="Walls" unique_id=217454042 instance=ExtResource("3_tbyxi")]
+[node name="Wall2" parent="World/Walls" unique_id=217454042 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -35)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall2" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall2" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall3" parent="Walls" unique_id=201596003 instance=ExtResource("3_tbyxi")]
+[node name="Wall3" parent="World/Walls" unique_id=201596003 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -52)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall3" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall3" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall4" parent="Walls" unique_id=1679661127 instance=ExtResource("3_tbyxi")]
+[node name="Wall4" parent="World/Walls" unique_id=1679661127 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -68)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall4" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall4" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.2
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall5" parent="Walls" unique_id=1571405659 instance=ExtResource("3_tbyxi")]
+[node name="Wall5" parent="World/Walls" unique_id=1571405659 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -87)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall5" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall5" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.3
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall6" parent="Walls" unique_id=697912587 instance=ExtResource("3_tbyxi")]
+[node name="Wall6" parent="World/Walls" unique_id=697912587 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -104)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall6" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall6" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.35
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall7" parent="Walls" unique_id=1812318618 instance=ExtResource("3_tbyxi")]
+[node name="Wall7" parent="World/Walls" unique_id=1812318618 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -121)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall7" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall7" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.4
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall8" parent="Walls" unique_id=484188755 instance=ExtResource("3_tbyxi")]
+[node name="Wall8" parent="World/Walls" unique_id=484188755 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -139.21265)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall8" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall8" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.45
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall9" parent="Walls" unique_id=1832419612 instance=ExtResource("3_tbyxi")]
+[node name="Wall9" parent="World/Walls" unique_id=1832419612 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -158.21265)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall9" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall9" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.5
 barrier = NodePath("../Marker3D/WallCollison")
 
-[node name="Wall10" parent="Walls" unique_id=413537996 instance=ExtResource("3_tbyxi")]
+[node name="Wall10" parent="World/Walls" unique_id=413537996 instance=ExtResource("3_tbyxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5213661, -176.21265)
 
-[node name="VoiceDetectionArea" parent="Walls/Wall10" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
+[node name="VoiceDetectionArea" parent="World/Walls/Wall10" index="0" unique_id=529304052 node_paths=PackedStringArray("barrier")]
 volume_requirement = 0.7
 barrier = NodePath("../Marker3D/WallCollison")
 
-[editable path="Walls/Wall"]
-[editable path="Walls/Wall2"]
-[editable path="Walls/Wall3"]
-[editable path="Walls/Wall4"]
-[editable path="Walls/Wall5"]
-[editable path="Walls/Wall6"]
-[editable path="Walls/Wall7"]
-[editable path="Walls/Wall8"]
-[editable path="Walls/Wall9"]
-[editable path="Walls/Wall10"]
+[editable path="World/Walls/Wall"]
+[editable path="World/Walls/Wall2"]
+[editable path="World/Walls/Wall3"]
+[editable path="World/Walls/Wall4"]
+[editable path="World/Walls/Wall5"]
+[editable path="World/Walls/Wall6"]
+[editable path="World/Walls/Wall7"]
+[editable path="World/Walls/Wall8"]
+[editable path="World/Walls/Wall9"]
+[editable path="World/Walls/Wall10"]
