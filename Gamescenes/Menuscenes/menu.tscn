@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dw43wpm6jxrmv"]
+
+[ext_resource type="Script" uid="uid://vr4ije8y3ljg" path="res://Scripts/Menu.gd" id="1_g52rr"]
+
+[node name="Menu" type="Control" unique_id=1130643884]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g52rr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=707843258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=299515666]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Play" type="Button" parent="ColorRect/VBoxContainer" unique_id=1720205898]
+layout_mode = 2
+text = "PLAY"
+
+[node name="Quit" type="Button" parent="ColorRect/VBoxContainer" unique_id=1517887871]
+layout_mode = 2
+text = "QUIT"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

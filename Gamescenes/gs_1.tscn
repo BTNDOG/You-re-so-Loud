@@ -216,12 +216,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -247)
 [node name="CollisionShape3D" parent="Exit" index="0" unique_id=632726550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -6)
 
-[node name="Exit2" parent="." unique_id=1316825980 instance=ExtResource("7_j5b1j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 15)
-
-[node name="CollisionShape3D" parent="Exit2" index="0" unique_id=632726550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -6)
-
 [editable path="World/Walls/Wall"]
 [editable path="World/Walls/Wall2"]
 [editable path="World/Walls/Wall3"]
@@ -236,4 +230,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -6)
 [editable path="World/Walls/Wall12"]
 [editable path="World/Walls/Wall13"]
 [editable path="Exit"]
-[editable path="Exit2"]
