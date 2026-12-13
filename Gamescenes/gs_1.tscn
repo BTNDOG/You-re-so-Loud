@@ -211,10 +211,7 @@ autoplay = true
 parameters/looping = true
 
 [node name="Exit" parent="." unique_id=512415499 instance=ExtResource("7_j5b1j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -247)
-
-[node name="CollisionShape3D" parent="Exit" index="0" unique_id=632726550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88558984, -249)
 
 [editable path="World/Walls/Wall"]
 [editable path="World/Walls/Wall2"]

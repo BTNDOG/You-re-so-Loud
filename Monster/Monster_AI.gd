@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var speed := 6.4
+@export var speed := 6.8
 @onready var monster_animations: AnimatedSprite3D = $MonsterAnimations
 
 var player : CharacterBody3D = null
